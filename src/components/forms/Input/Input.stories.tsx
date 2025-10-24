@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import Input from "./Input";
-import { INPUT_TYPES } from "../../../constants/components";
 
 const meta: Meta<typeof Input> = {
   title: "Components/Input",
@@ -49,8 +48,8 @@ export const Default: Story = {
 
 export const Password: Story = {
   args: {
-    type: INPUT_TYPES.PASSWORD,
-    placeholder: "Enter password",
+    type: "number",
+    placeholder: "Enter sfxgdfg",
     clearable: true,
   },
 };
@@ -109,7 +108,6 @@ export const WithValue: Story = {
   },
 };
 
-// Interactive example showing controlled behavior
 export const Controlled: Story = {
   render: function ControlledExample() {
     const [value, setValue] = useState("");
@@ -129,7 +127,6 @@ export const Controlled: Story = {
   },
 };
 
-// Example showing different sizes
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>

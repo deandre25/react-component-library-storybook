@@ -4,7 +4,7 @@ import { INPUT_TYPES } from "../../../constants/components";
 import "./Input.styles.css";
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ type = "text", clearable, value, onChange, size, variant, ...rest }, ref) => {
+  ({ type = "text", clearable, value, onChange, ...rest }, ref) => {
     const [visible, setVisible] = useState(false);
     const [internalValue, setInternalValue] = useState(value || "");
     const isPassword = type === INPUT_TYPES.PASSWORD;
@@ -21,7 +21,6 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     const handleClear = () => {
       if (isControlled) {
-        // For controlled inputs, we need to trigger onChange with empty value
         const syntheticEvent = {
           target: { value: "" },
           currentTarget: { value: "" }

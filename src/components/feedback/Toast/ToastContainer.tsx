@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from "react";
 import Toast from "./Toast";
-import type { ToastItem } from "./ToastTypes";
+import type { ToastItem } from "../../../types";
 import { ToastContext } from "./useToast";
 import { generateId } from "../../../utils";
 import "./Toast.styles.css";

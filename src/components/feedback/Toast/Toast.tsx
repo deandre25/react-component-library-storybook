@@ -6,7 +6,7 @@ import "./Toast.styles.css";
 export type ToastProps = {
   message: string;
   title?: string;
-  duration?: number; // ms
+  duration?: number;
   onClose?: () => void;
   type?: ToastType;
   showProgress?: boolean;
@@ -40,7 +40,6 @@ export default function Toast({
 
   const handleClose = useCallback(() => {
     setIsExiting(true);
-    // Wait for exit animation to complete before calling onClose
     setTimeout(() => {
       onClose?.();
     }, TOAST_EXIT_ANIMATION_DURATION);

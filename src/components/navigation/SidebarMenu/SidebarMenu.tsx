@@ -10,7 +10,6 @@ export function SidebarMenu({
   activeItemId,
   onItemClick,
 }: SidebarMenuProps) {
-  // Close on Escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape" && open) {
@@ -20,7 +19,6 @@ export function SidebarMenu({
 
     if (open) {
       document.addEventListener("keydown", handleEscape);
-      // Prevent body scroll when sidebar is open
       document.body.style.overflow = "hidden";
     }
 
@@ -30,13 +28,17 @@ export function SidebarMenu({
     };
   }, [open, onClose]);
 
+  if (!open) {
+    return null;
+  }
+
   return (
     <div
-      className={`rc-sidebar-backdrop ${open ? "open" : ""}`}
-      onClick={onClose}
+      className="rc-sidebar-backdrop"
+      onClick={() => onClose()}
     >
       <aside
-        className={`rc-sidebar ${open ? "open" : ""}`}
+        className="rc-sidebar"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -46,7 +48,10 @@ export function SidebarMenu({
           <h2 id="sidebar-title" className="rc-sidebar-title">{title}</h2>
           <button
             className="rc-sidebar-close"
-            onClick={onClose}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             aria-label="Close menu"
             type="button"
           >
@@ -109,7 +114,7 @@ function NavItem({
         aria-current={isActive ? "page" : undefined}
       >
         <span>
-          {item.icon && <span style={{ marginRight: "8px" }}>{item.icon}</span>}
+          {item.icon && <span>{item.icon}</span>}
           {item.label}
         </span>
         {hasChildren && (
@@ -134,7 +139,7 @@ function NavItem({
               }}
               aria-current={activeItemId === child.id ? "page" : undefined}
             >
-              {child.icon && <span style={{ marginRight: "8px" }}>{child.icon}</span>}
+              {child.icon && <span>{child.icon}</span>}
               {child.label}
             </li>
           ))}

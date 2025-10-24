@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import SidebarMenu from "./SidebarMenu";
+import SidebarTrigger from "./SidebarTrigger";
 
 const meta: Meta<typeof SidebarMenu> = {
   title: "Components/SidebarMenu",
@@ -146,14 +147,12 @@ export const Closed: Story = {
   },
 };
 
-// Interactive example
 const InteractiveSidebar = () => {
   const [open, setOpen] = useState(false);
   const [activeItemId, setActiveItemId] = useState<string>("");
 
   const handleItemClick = (itemId: string) => {
     setActiveItemId(itemId);
-    console.log("Clicked item:", itemId);
   };
 
   return (
@@ -192,7 +191,6 @@ export const Interactive: Story = {
   render: () => <InteractiveSidebar />,
 };
 
-// Different themes/sizes
 export const CustomStyling: Story = {
   args: { 
     open: true, 
@@ -204,6 +202,122 @@ export const CustomStyling: Story = {
     docs: {
       description: {
         story: "This story shows the sidebar with custom styling applied via CSS.",
+      },
+    },
+  },
+};
+
+// Interactive story with trigger button
+export const WithTrigger: StoryObj = {
+  render: function WithTriggerStory() {
+    const [isOpen, setIsOpen] = useState(false);
+    
+    const menuItems = [
+      { id: "1", label: "Dashboard", icon: "📊" },
+      { 
+        id: "2", 
+        label: "Products", 
+        icon: "📦",
+        children: [
+          { id: "2-1", label: "All Products" },
+          { id: "2-2", label: "Categories" },
+          { id: "2-3", label: "Inventory" },
+        ]
+      },
+      { 
+        id: "3", 
+        label: "Users", 
+        icon: "👥",
+        children: [
+          { id: "3-1", label: "All Users" },
+          { id: "3-2", label: "Roles" },
+          { id: "3-3", label: "Permissions" },
+        ]
+      },
+      { id: "4", label: "Settings", icon: "⚙️" },
+    ];
+
+    return (
+      <div style={{ padding: "20px" }}>
+        <SidebarTrigger onClick={() => setIsOpen(true)}>
+          ☰ Open Menu
+        </SidebarTrigger>
+        
+        <SidebarMenu
+          open={isOpen}
+          onClose={() => setIsOpen(false)}
+          items={menuItems}
+          title="Navigation Menu"
+          activeItemId="2-1"
+          onItemClick={() => {
+            setIsOpen(false); // Close sidebar when item is clicked
+          }}
+        />
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "This story shows how to use the SidebarTrigger button to open the sidebar. Click the trigger button to open the menu, then click outside or press Escape to close it.",
+      },
+    },
+  },
+};
+
+// Test story to debug close functionality
+export const DebugClose: StoryObj = {
+  render: function DebugCloseStory() {
+    const [isOpen, setIsOpen] = useState(false);
+    
+    const menuItems = [
+      { id: "1", label: "Dashboard", icon: "📊" },
+      { id: "2", label: "Settings", icon: "⚙️" },
+    ];
+
+    const handleClose = () => {
+      console.log('🔴 Sidebar closing...');
+      setIsOpen(false);
+    };
+
+    return (
+      <div style={{ padding: "20px" }}>
+        <h3>Debug Close Functionality</h3>
+        <p>State: {isOpen ? '🟢 Open' : '🔴 Closed'}</p>
+        
+        <SidebarTrigger onClick={() => {
+          console.log('🟢 Opening sidebar...');
+          setIsOpen(true);
+        }}>
+          ☰ Open Menu
+        </SidebarTrigger>
+        
+        <SidebarMenu
+          open={isOpen}
+          onClose={handleClose}
+          items={menuItems}
+          title="Debug Menu"
+          onItemClick={(id) => {
+            console.log('Item clicked:', id);
+            setIsOpen(false);
+          }}
+        />
+        
+        <div style={{ marginTop: '20px', padding: '10px', background: '#f0f0f0' }}>
+          <h4>Instructions:</h4>
+          <ol>
+            <li>Click "Open Menu" to open sidebar</li>
+            <li>Click the × button to close</li>
+            <li>Check browser console for logs</li>
+          </ol>
+        </div>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "This story helps debug the close functionality. Check the browser console for logs when clicking the close button.",
       },
     },
   },

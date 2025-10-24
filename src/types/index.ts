@@ -1,6 +1,6 @@
 // Common types used across components
 export type Size = 'sm' | 'md' | 'lg';
-export type Variant = 'primary' | 'secondary' | 'success' | 'error' | 'warning' | 'info';
+export type Variant = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info';
 export type Position = 'top' | 'bottom' | 'left' | 'right';
 
 // Toast related types
@@ -17,10 +17,8 @@ export interface ToastItem {
 }
 
 // Input related types
-export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   clearable?: boolean;
-  size?: Size;
-  variant?: Variant;
 }
 
 // Sidebar related types
@@ -38,37 +36,4 @@ export interface SidebarMenuProps {
   title?: string;
   activeItemId?: string;
   onItemClick?: (itemId: string) => void;
-}
-
-// Theme types
-export interface Theme {
-  colors: {
-    primary: string;
-    secondary: string;
-    success: string;
-    error: string;
-    warning: string;
-    info: string;
-    background: string;
-    surface: string;
-    text: string;
-    textSecondary: string;
-  };
-  spacing: {
-    xs: string;
-    sm: string;
-    md: string;
-    lg: string;
-    xl: string;
-  };
-  borderRadius: {
-    sm: string;
-    md: string;
-    lg: string;
-  };
-  shadows: {
-    sm: string;
-    md: string;
-    lg: string;
-  };
 }

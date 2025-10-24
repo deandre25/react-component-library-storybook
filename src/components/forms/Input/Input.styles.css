@@ -68,7 +68,6 @@
   color: #495057;
 }
 
-/* When both password toggle and clearable are present */
 .rc-input-wrapper:has(.rc-input-icon):has(.rc-input-clear) .rc-input-icon {
   right: 40px;
 }

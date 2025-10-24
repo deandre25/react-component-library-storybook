@@ -1,4 +1,3 @@
-// Component constants
 export const TOAST_TYPES = {
   INFO: 'info',
   SUCCESS: 'success',

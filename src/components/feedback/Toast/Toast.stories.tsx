@@ -58,7 +58,7 @@ export const Error: Story = {
   args: {
     message: "Something went wrong. Please try again.",
     type: "error",
-    duration: 0, // No auto-dismiss for errors
+    duration: 0,
   },
 };
 
@@ -114,7 +114,6 @@ export const Persistent: Story = {
   },
 };
 
-// Interactive example using ToastProvider
 const ToastDemo = () => {
   const { addToast } = useToast();
 
@@ -152,7 +151,6 @@ export const Interactive: Story = {
   ),
 };
 
-// Multiple toasts example
 const MultipleToastsDemo = () => {
   const { addToast } = useToast();
 

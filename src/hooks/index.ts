@@ -1,6 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
 
-// Hook for managing boolean state with common toggle operations
 export const useToggle = (initialValue = false) => {
   const [value, setValue] = useState(initialValue);
   
@@ -11,7 +10,6 @@ export const useToggle = (initialValue = false) => {
   return [value, { toggle, setTrue, setFalse }] as const;
 };
 
-// Hook for managing input values with validation
 export const useInput = (initialValue = '', validator?: (value: string) => boolean) => {
   const [value, setValue] = useState(initialValue);
   const [isValid, setIsValid] = useState(true);
@@ -36,7 +34,6 @@ export const useInput = (initialValue = '', validator?: (value: string) => boole
   };
 };
 
-// Hook for managing toast notifications
 export const useToastNotifications = () => {
   const [toasts, setToasts] = useState<Array<{
     id: string;
@@ -67,7 +64,6 @@ export const useToastNotifications = () => {
   };
 };
 
-// Hook for managing keyboard events
 export const useKeyboard = (key: string, callback: () => void, deps: unknown[] = []) => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -82,7 +78,6 @@ export const useKeyboard = (key: string, callback: () => void, deps: unknown[] =
   }, [key, callback, ...deps]);
 };
 
-// Hook for managing escape key
 export const useEscapeKey = (callback: () => void, deps: unknown[] = []) => {
   useKeyboard('Escape', callback, deps);
 };

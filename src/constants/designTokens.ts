@@ -1,4 +1,3 @@
-// Design tokens
 export const COLORS = {
   primary: {
     50: '#e3f2fd',
